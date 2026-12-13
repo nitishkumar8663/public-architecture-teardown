@@ -4,11 +4,11 @@ Public Architecture Teardown. Status: final draft, reviewed. Nothing here is pub
 
 Research date: 13 Dec 2026. Every fact below was checked live that day against a primary source where one exists. Where a number comes from a secondary source, it is labelled as such. The latest public pageview total is from June 2022; no newer public figure exists.
 
-## 1. The system in one paragraph
+## The system in one paragraph
 
 Plausible is privacy-friendly web analytics. A small script on a website sends each pageview to Plausible, and the owner gets a fast dashboard with no cookies and no personal data stored. The same codebase powers the paid cloud and the free self-hosted Community Edition, though the Community Edition leaves out premium features such as funnels, revenue goals, SSO, and the Sites API. All cloud visitor data is processed in the EU. The main servers are in Falkenstein, Germany, on Hetzner infrastructure, with database hosting on UpCloud in Finland and a Bunny CDN in Slovenia. Sources: https://plausible.io/about, https://github.com/plausible/analytics (README, Technology and Server location sections), https://plausible.io/security.
 
-## 2. How it likely works inside
+## How it likely works inside
 
 The stack is public, stated in the repo README: backend Elixir and Phoenix, PostgreSQL for general data, ClickHouse for analytics data, frontend React and Tailwind CSS. Source: https://github.com/plausible/analytics.
 
@@ -40,9 +40,9 @@ What each part does:
 
 Scale, as stated by the company: more than 23,000 paying subscribers, a team of 11, self-funded since 2018 with no outside investors, and more than 2,400 teams paying for five years or longer. The company has never spent on advertising. Sources: https://plausible.io/about (read 13 Dec 2026). The repo has about 30,000 GitHub stars. Source: https://github.com/plausible/analytics.
 
-## 3. ADR
+## Architecture decision record
 
-### ADR-001: Move analytics storage from PostgreSQL to ClickHouse
+### Move analytics storage from PostgreSQL to ClickHouse
 
 - **Status:** accepted
 
@@ -71,7 +71,7 @@ The dashboard graph went from 5 to 6 seconds to consistently around 500 millisec
 - https://clickhouse.com/blog/plausible-analytics-uses-click-house-to-power-their-privacy-friendly-google-analytics-alternative (ClickHouse case study: Postgres dashboards took 5 seconds, ClickHouse under a second, biggest customer 150 million pageviews a month)
 - https://github.com/plausible/analytics
 
-## 4. Cost per task
+## Cost per task
 
 Canonical task: ingest one pageview and make it countable on the dashboard.
 
@@ -101,21 +101,21 @@ The cost side, using the toolkit model: local compute is wall time times a $0.50
 
 What to measure for the repo, with the toolkit: spin up the Community Edition with Docker, replay a synthetic pageview stream, and measure dashboard query time at 1M, 10M, and 100M stored events. That gives a measured cost curve instead of a guessed one.
 
-## 5. What breaks first as usage grows
+## What breaks first as usage grows
 
 - Single region. Everything is in Germany and Finland. A regional outage or a customer base that goes global means latency for everyone outside Europe and one big blast radius.
 - The in-memory session cache. It is fast and it is free, until the ingest service restarts and the sessions vanish, or until ingest has to run on more than one machine and two machines disagree about who is online.
 - ClickHouse as a single cluster. It scales well, but the team has to operate it, back it up, and upgrade it. There is no managed escape hatch in the current shape.
 - PostgreSQL for billing and accounts. It is the right tool, but it is also the one database where a bad migration locks the thing that takes money.
 
-## 6. What you would do differently
+## What you would do differently
 
 - Put a queue in front of ingest, so a traffic spike waits instead of dropping events or slowing the dashboard.
 - Split ingest from query. The dashboard should never compete with incoming pageviews for the same ClickHouse resources.
 - Replicate the session cache or move it to a shared store, so ingest can run on more than one machine without losing sessions on restart.
 - Keep the EU data story, but add a second region for reads, so a global audience does not all wait on Germany.
 
-## 7. Verdict
+## Verdict
 
 Plausible is the proof that a tiny team can run a real analytics product if it picks one hard problem and refuses the rest. One database for questions, one database for records, no cookies, no ad spend, eleven people. The ClickHouse move in 2020 is the whole story: the day the dashboard got slow, they changed the storage engine instead of adding dashboards that apologise for it.
 
