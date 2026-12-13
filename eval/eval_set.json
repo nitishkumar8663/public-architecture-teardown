@@ -1,0 +1,2674 @@
+{
+ "version": "v1",
+ "cases": [
+  {
+   "id": "dev-adr-01",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": []
+   },
+   "notes": "valid ADR validates clean"
+  },
+  {
+   "id": "dev-adr-02",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate_statuses",
+    "statuses": [
+     "proposed",
+     "accepted",
+     "deprecated",
+     "superseded",
+     "rejected"
+    ]
+   },
+   "expected": {
+    "all_empty": true
+   },
+   "notes": "every status validates"
+  },
+  {
+   "id": "dev-adr-03",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "render",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "contains": [
+     "# ADR-001: Checkpoint after every state change",
+     "**Status:** accepted",
+     "## Context",
+     "## Decision",
+     "## Consequences",
+     "## Alternatives considered",
+     "Checkpoint only at step end"
+    ]
+   },
+   "notes": "render carries every field"
+  },
+  {
+   "id": "dev-adr-04",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "template"
+   },
+   "expected": {
+    "contains": [
+     "# ADR-001: Title of the decision",
+     "## Context",
+     "## Decision",
+     "## Consequences",
+     "## Alternatives considered",
+     "proposed"
+    ]
+   },
+   "notes": "blank template is shaped"
+  },
+  {
+   "id": "dev-adr-05",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "template",
+    "adr_id": "ADR-042",
+    "title": "Pick the queue"
+   },
+   "expected": {
+    "contains": [
+     "# ADR-042: Pick the queue",
+     "proposed"
+    ]
+   },
+   "notes": "template takes an id and title"
+  },
+  {
+   "id": "dev-adr-06",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "roundtrip",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "equal": true
+   },
+   "notes": "to_dict / from_dict round trip"
+  },
+  {
+   "id": "dev-adr-07",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": [
+      "pyproject.toml"
+     ]
+    },
+    "base": "project"
+   },
+   "expected": {
+    "problems": []
+   },
+   "notes": "links that exist resolve"
+  },
+  {
+   "id": "dev-adr-08",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "1",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "id '1' must match ADR-NNN (e.g. ADR-001)"
+    ]
+   },
+   "notes": "bad id, one digit"
+  },
+  {
+   "id": "dev-adr-09",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-1",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "id 'ADR-1' must match ADR-NNN (e.g. ADR-001)"
+    ]
+   },
+   "notes": "bad id, one digit after dash"
+  },
+  {
+   "id": "dev-adr-10",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "adr-042",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "id 'adr-042' must match ADR-NNN (e.g. ADR-001)"
+    ]
+   },
+   "notes": "bad id, lowercase"
+  },
+  {
+   "id": "dev-adr-11",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-1000",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "id 'ADR-1000' must match ADR-NNN (e.g. ADR-001)"
+    ]
+   },
+   "notes": "bad id, four digits"
+  },
+  {
+   "id": "dev-adr-12",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "  ",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "title is required"
+    ]
+   },
+   "notes": "whitespace-only title"
+  },
+  {
+   "id": "dev-adr-13",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "done",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "status 'done' is not one of ['accepted', 'deprecated', 'proposed', 'rejected', 'superseded']"
+    ]
+   },
+   "notes": "unknown status"
+  },
+  {
+   "id": "dev-adr-14",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "context is required"
+    ]
+   },
+   "notes": "missing context"
+  },
+  {
+   "id": "dev-adr-15",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "decision is required"
+    ]
+   },
+   "notes": "missing decision"
+  },
+  {
+   "id": "dev-adr-16",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "consequences is required"
+    ]
+   },
+   "notes": "missing consequences"
+  },
+  {
+   "id": "dev-adr-17",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      ""
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "alternatives must be non-empty strings"
+    ]
+   },
+   "notes": "empty alternative"
+  },
+  {
+   "id": "dev-adr-18",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": "not a list",
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "alternatives must be a list"
+    ]
+   },
+   "notes": "alternatives not a list"
+  },
+  {
+   "id": "dev-adr-19",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": [
+      "no-such-project/README.md"
+     ]
+    },
+    "base": "project"
+   },
+   "expected": {
+    "problems": [
+     "link 'no-such-project/README.md' does not resolve"
+    ]
+   },
+   "notes": "dangling link"
+  },
+  {
+   "id": "dev-adr-20",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "x",
+     "title": "",
+     "status": "nope",
+     "context": "",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems_count_min": 4,
+    "problems_contains": [
+     "id",
+     "title",
+     "status",
+     "context"
+    ]
+   },
+   "notes": "all problems reported at once"
+  },
+  {
+   "id": "dev-adr-21",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "validate_non_adr",
+    "value": "not an adr"
+   },
+   "expected": {
+    "problems": [
+     "adr must be an ADR instance"
+    ]
+   },
+   "notes": "non-ADR input"
+  },
+  {
+   "id": "dev-adr-22",
+   "split": "dev",
+   "kind": "adr",
+   "input": {
+    "op": "render",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "done",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "error": "AdrValidationError"
+   },
+   "notes": "render of a broken ADR raises"
+  },
+  {
+   "id": "hold-adr-01",
+   "split": "holdout",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": [
+      "teardowns/01-durable-agent-state-machine.md"
+     ]
+    },
+    "base": "project"
+   },
+   "expected": {
+    "problems": []
+   },
+   "notes": "link into the teardowns resolves"
+  },
+  {
+   "id": "hold-adr-02",
+   "split": "holdout",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": "pyproject.toml"
+    }
+   },
+   "expected": {
+    "problems": [
+     "links must be a list"
+    ]
+   },
+   "notes": "links not a list"
+  },
+  {
+   "id": "hold-adr-03",
+   "split": "holdout",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": [
+      ""
+     ]
+    },
+    "base": "project"
+   },
+   "expected": {
+    "problems": [
+     "links must be non-empty strings"
+    ]
+   },
+   "notes": "empty link string"
+  },
+  {
+   "id": "hold-adr-04",
+   "split": "holdout",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "   ",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "decision is required"
+    ]
+   },
+   "notes": "whitespace-only decision"
+  },
+  {
+   "id": "hold-adr-05",
+   "split": "holdout",
+   "kind": "adr",
+   "input": {
+    "op": "render",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Caf\u00e9 checkpoints",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "contains": [
+     "# ADR-001: Caf\u00e9 checkpoints"
+    ]
+   },
+   "notes": "unicode title renders"
+  },
+  {
+   "id": "hold-adr-06",
+   "split": "holdout",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-000",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": []
+    }
+   },
+   "expected": {
+    "problems": []
+   },
+   "notes": "ADR-000 matches the id format"
+  },
+  {
+   "id": "hold-adr-07",
+   "split": "holdout",
+   "kind": "adr",
+   "input": {
+    "op": "render",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": [
+      "pyproject.toml"
+     ]
+    },
+    "base": "project"
+   },
+   "expected": {
+    "contains": [
+     "## Links",
+     ""
+    ]
+   },
+   "notes": "render lists links"
+  },
+  {
+   "id": "hold-adr-08",
+   "split": "holdout",
+   "kind": "adr",
+   "input": {
+    "op": "render",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [],
+     "links": []
+    }
+   },
+   "expected": {
+    "contains": [
+     "- None recorded."
+    ]
+   },
+   "notes": "no alternatives renders as none recorded"
+  },
+  {
+   "id": "hold-adr-09",
+   "split": "holdout",
+   "kind": "adr",
+   "input": {
+    "op": "validate",
+    "adr": {
+     "id": "ADR-001",
+     "title": "Checkpoint after every state change",
+     "status": "accepted",
+     "context": "A crash must never lose completed work.",
+     "decision": "Checkpoint after every state change, atomically.",
+     "consequences": "Resume skips completed steps; writes cost a fsync each.",
+     "alternatives": [
+      "Checkpoint only at step end - loses in-flight work."
+     ],
+     "links": [
+      "no-a/README.md",
+      "no-b/README.md"
+     ]
+    },
+    "base": "project"
+   },
+   "expected": {
+    "problems": [
+     "link 'no-a/README.md' does not resolve",
+     "link 'no-b/README.md' does not resolve"
+    ]
+   },
+   "notes": "two dangling links, both listed"
+  },
+  {
+   "id": "dev-cost-01",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 3600.0
+     }
+    ]
+   },
+   "expected": {
+    "total_usd": 0.5,
+    "compute_usd": 0.5
+   },
+   "notes": "one GPU-hour is the rate"
+  },
+  {
+   "id": "dev-cost-02",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 1800.0
+     }
+    ]
+   },
+   "expected": {
+    "total_usd": 0.25
+   },
+   "notes": "half hour"
+  },
+  {
+   "id": "dev-cost-03",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 900.0
+     }
+    ],
+    "prices": {
+     "gpu_hour_usd": 2.0
+    }
+   },
+   "expected": {
+    "total_usd": 0.5
+   },
+   "notes": "custom rate"
+  },
+  {
+   "id": "dev-cost-04",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "total_usd": 0.0
+   },
+   "notes": "zero wall time is zero"
+  },
+  {
+   "id": "dev-cost-05",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "fetch",
+      "wall_seconds": 600.0
+     },
+     {
+      "name": "analyse",
+      "wall_seconds": 1200.0
+     }
+    ]
+   },
+   "expected": {
+    "total_usd": 0.25,
+    "breakdown_steps": [
+     "fetch",
+     "analyse"
+    ],
+    "breakdown_usd": [
+     0.08333333333333333,
+     0.16666666666666666
+    ]
+   },
+   "notes": "breakdown sums to the total"
+  },
+  {
+   "id": "dev-cost-06",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 3600.0
+     }
+    ],
+    "tasks_run": 4,
+    "tasks_succeeded": 2
+   },
+   "expected": {
+    "cost_per_task": 0.125,
+    "cost_per_successful_task": 0.25
+   },
+   "notes": "per-task and per-success figures"
+  },
+  {
+   "id": "dev-cost-07",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 3600.0
+     }
+    ],
+    "tasks_run": 2,
+    "tasks_succeeded": 0
+   },
+   "expected": {
+    "cost_per_task": 0.25,
+    "cost_per_successful_task": null
+   },
+   "notes": "no successes means no per-success figure"
+  },
+  {
+   "id": "dev-cost-08",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "call",
+      "wall_seconds": 0.0,
+      "input_tokens": 1000000,
+      "output_tokens": 1000000
+     }
+    ]
+   },
+   "expected": {
+    "token_usd": 18.0,
+    "total_usd": 0.0
+   },
+   "notes": "token price is reported alongside, local total stays compute"
+  },
+  {
+   "id": "dev-cost-09",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse_dict",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 3600.0
+     }
+    ]
+   },
+   "expected": {
+    "total_usd": 0.5,
+    "cost_per_task": 0.5,
+    "tasks_run": 1,
+    "tasks_succeeded": 1
+   },
+   "notes": "to_dict rounds to six places"
+  },
+  {
+   "id": "dev-cost-10",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": []
+   },
+   "expected": {
+    "total_usd": 0.0,
+    "breakdown": []
+   },
+   "notes": "no steps, no cost"
+  },
+  {
+   "id": "dev-cost-11",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "compare",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 3600.0
+     }
+    ]
+   },
+   "expected": {
+    "local_usd": 0.5,
+    "cloud_usd": 0.0,
+    "cloud_minus_local_usd": -0.5,
+    "ratio_cloud_over_local": 0.0,
+    "note_contains": "estimate"
+   },
+   "notes": "local-only task, cloud is zero"
+  },
+  {
+   "id": "dev-cost-12",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "compare",
+    "steps": [
+     {
+      "name": "call",
+      "wall_seconds": 10.0,
+      "input_tokens": 1000000,
+      "output_tokens": 1000000
+     }
+    ]
+   },
+   "expected": {
+    "local_usd": 0.001389,
+    "cloud_usd": 18.0,
+    "ratio_cloud_over_local": 12960.0
+   },
+   "notes": "token-heavy task, cloud dominates"
+  },
+  {
+   "id": "dev-cost-13",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "compare",
+    "steps": [
+     {
+      "name": "call",
+      "wall_seconds": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "local_usd": 0.0,
+    "cloud_usd": 0.0,
+    "ratio_cloud_over_local": null
+   },
+   "notes": "zero local cost has no ratio"
+  },
+  {
+   "id": "dev-cost-14",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "error",
+    "which": "step",
+    "step": {
+     "name": "run",
+     "wall_seconds": -1.0
+    }
+   },
+   "expected": {
+    "error": "CostError"
+   },
+   "notes": "negative wall time rejected"
+  },
+  {
+   "id": "dev-cost-15",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "error",
+    "which": "step",
+    "step": {
+     "name": "run",
+     "wall_seconds": 1.0,
+     "input_tokens": -5
+    }
+   },
+   "expected": {
+    "error": "CostError"
+   },
+   "notes": "negative input tokens rejected"
+  },
+  {
+   "id": "dev-cost-16",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "error",
+    "which": "prices",
+    "prices": {
+     "gpu_hour_usd": -1.0
+    }
+   },
+   "expected": {
+    "error": "CostError"
+   },
+   "notes": "negative rate rejected"
+  },
+  {
+   "id": "dev-cost-17",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "error",
+    "which": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 1.0
+     }
+    ],
+    "tasks_run": 1,
+    "tasks_succeeded": 2
+   },
+   "expected": {
+    "error": "CostError"
+   },
+   "notes": "more successes than runs rejected"
+  },
+  {
+   "id": "dev-cost-18",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "error",
+    "which": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 1.0
+     }
+    ],
+    "tasks_run": -1,
+    "tasks_succeeded": 0
+   },
+   "expected": {
+    "error": "CostError"
+   },
+   "notes": "negative tasks_run rejected"
+  },
+  {
+   "id": "dev-cost-19",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "call",
+      "wall_seconds": 0.0,
+      "input_tokens": 1000000,
+      "output_tokens": 1000000
+     }
+    ],
+    "prices": {
+     "cloud_input_per_million_usd": 6.0,
+     "cloud_output_per_million_usd": 30.0
+    }
+   },
+   "expected": {
+    "token_usd": 36.0
+   },
+   "notes": "custom cloud rates move the token price"
+  },
+  {
+   "id": "dev-cost-20",
+   "split": "dev",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "mix",
+      "wall_seconds": 3600.0,
+      "input_tokens": 500000,
+      "output_tokens": 500000
+     }
+    ]
+   },
+   "expected": {
+    "total_usd": 0.5,
+    "token_usd": 9.0
+   },
+   "notes": "wall time plus tokens, split visible"
+  },
+  {
+   "id": "hold-cost-01",
+   "split": "holdout",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 3600.0
+     }
+    ],
+    "tasks_run": 0,
+    "tasks_succeeded": 0
+   },
+   "expected": {
+    "cost_per_task": null,
+    "cost_per_successful_task": null,
+    "total_usd": 0.5
+   },
+   "notes": "zero runs means no per-task figure either"
+  },
+  {
+   "id": "hold-cost-02",
+   "split": "holdout",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "fetch",
+      "wall_seconds": 60.0
+     },
+     {
+      "name": "analyse",
+      "wall_seconds": 120.0
+     },
+     {
+      "name": "report",
+      "wall_seconds": 180.0
+     }
+    ]
+   },
+   "expected": {
+    "breakdown_steps": [
+     "fetch",
+     "analyse",
+     "report"
+    ],
+    "total_usd": 0.05
+   },
+   "notes": "breakdown order follows the steps"
+  },
+  {
+   "id": "hold-cost-03",
+   "split": "holdout",
+   "kind": "cost",
+   "input": {
+    "op": "compare",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 1800.0
+     }
+    ]
+   },
+   "expected": {
+    "note_contains": "$0.50/GPU-hour"
+   },
+   "notes": "comparison note names the rate"
+  },
+  {
+   "id": "hold-cost-04",
+   "split": "holdout",
+   "kind": "cost",
+   "input": {
+    "op": "error",
+    "which": "step",
+    "step": {
+     "name": "run",
+     "wall_seconds": 1.0,
+     "output_tokens": -2
+    }
+   },
+   "expected": {
+    "error": "CostError"
+   },
+   "notes": "negative output tokens rejected"
+  },
+  {
+   "id": "hold-cost-05",
+   "split": "holdout",
+   "kind": "cost",
+   "input": {
+    "op": "error",
+    "which": "step",
+    "step": {
+     "name": "run",
+     "wall_seconds": 1.0,
+     "model_calls": -1
+    }
+   },
+   "expected": {
+    "error": "CostError"
+   },
+   "notes": "negative model calls rejected"
+  },
+  {
+   "id": "hold-cost-06",
+   "split": "holdout",
+   "kind": "cost",
+   "input": {
+    "op": "error",
+    "which": "step",
+    "step": {
+     "name": "run",
+     "wall_seconds": 1.0,
+     "retries": -3
+    }
+   },
+   "expected": {
+    "error": "CostError"
+   },
+   "notes": "negative retries rejected"
+  },
+  {
+   "id": "hold-cost-07",
+   "split": "holdout",
+   "kind": "cost",
+   "input": {
+    "op": "analyse",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 3600.0
+     }
+    ],
+    "prices": {
+     "gpu_hour_usd": 0.0
+    }
+   },
+   "expected": {
+    "total_usd": 0.0
+   },
+   "notes": "zero rate is allowed and prices nothing"
+  },
+  {
+   "id": "hold-cost-08",
+   "split": "holdout",
+   "kind": "cost",
+   "input": {
+    "op": "analyse_dict",
+    "steps": [
+     {
+      "name": "run",
+      "wall_seconds": 1.0
+     }
+    ]
+   },
+   "expected": {
+    "breakdown_usd": [
+     0.000139
+    ]
+   },
+   "notes": "to_dict rounds the breakdown to six places"
+  },
+  {
+   "id": "dev-bench-01",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "repro",
+    "name": "demo",
+    "seed": 7,
+    "tasks": [
+     {
+      "id": "t1",
+      "name": "first",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 120.0,
+       "cost_usd": 0.001,
+       "detail": "ok"
+      }
+     },
+     {
+      "id": "t2",
+      "name": "second",
+      "fn": {
+       "kind": "result",
+       "passed": false,
+       "duration_ms": 50.0,
+       "cost_usd": 0.0,
+       "detail": "boom"
+      }
+     },
+     {
+      "id": "t3",
+      "name": "third",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "identical": true
+   },
+   "notes": "same inputs twice, identical report"
+  },
+  {
+   "id": "dev-bench-02",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "run",
+    "name": "demo",
+    "seed": 7,
+    "tasks": [
+     {
+      "id": "t1",
+      "name": "first",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 120.0,
+       "cost_usd": 0.001,
+       "detail": "ok"
+      }
+     },
+     {
+      "id": "t2",
+      "name": "second",
+      "fn": {
+       "kind": "result",
+       "passed": false,
+       "duration_ms": 50.0,
+       "cost_usd": 0.0,
+       "detail": "boom"
+      }
+     },
+     {
+      "id": "t3",
+      "name": "third",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "tasks_run": 3,
+    "tasks_passed": 2,
+    "tasks_failed": 1,
+    "pass_rate": 0.6666666666666666,
+    "total_duration_ms": 170.0,
+    "total_cost_usd": 0.001
+   },
+   "notes": "totals add up"
+  },
+  {
+   "id": "dev-bench-03",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "run",
+    "name": "neg",
+    "seed": 0,
+    "tasks": [
+     {
+      "id": "n1",
+      "name": "expected failure",
+      "fn": {
+       "kind": "bool",
+       "value": false
+      },
+      "expected": false
+     }
+    ]
+   },
+   "expected": {
+    "tasks_run": 1,
+    "tasks_passed": 1
+   },
+   "notes": "expected failure passes when it fails"
+  },
+  {
+   "id": "dev-bench-04",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "run",
+    "name": "shapes",
+    "seed": 0,
+    "tasks": [
+     {
+      "id": "a",
+      "name": "tuple",
+      "fn": {
+       "kind": "tuple",
+       "passed": true,
+       "duration_ms": 42.0
+      }
+     },
+     {
+      "id": "b",
+      "name": "bool",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "tasks_run": 2,
+    "tasks_passed": 2,
+    "total_duration_ms": 42.0
+   },
+   "notes": "tuple and bool return shapes"
+  },
+  {
+   "id": "dev-bench-05",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "run",
+    "name": "empty",
+    "seed": 0,
+    "tasks": []
+   },
+   "expected": {
+    "tasks_run": 0,
+    "pass_rate": null
+   },
+   "notes": "empty benchmark"
+  },
+  {
+   "id": "dev-bench-06",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "text",
+    "name": "demo",
+    "seed": 7,
+    "tasks": [
+     {
+      "id": "t1",
+      "name": "first",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 120.0,
+       "cost_usd": 0.001,
+       "detail": "ok"
+      }
+     },
+     {
+      "id": "t2",
+      "name": "second",
+      "fn": {
+       "kind": "result",
+       "passed": false,
+       "duration_ms": 50.0,
+       "cost_usd": 0.0,
+       "detail": "boom"
+      }
+     },
+     {
+      "id": "t3",
+      "name": "third",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "contains": [
+     "Benchmark: demo (seed 7)",
+     "[PASS]",
+     "[FAIL]"
+    ]
+   },
+   "notes": "text rendering names the benchmark and verdicts"
+  },
+  {
+   "id": "dev-bench-07",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "canonical_sorted",
+    "name": "demo",
+    "seed": 7,
+    "tasks": [
+     {
+      "id": "t1",
+      "name": "first",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 120.0,
+       "cost_usd": 0.001,
+       "detail": "ok"
+      }
+     },
+     {
+      "id": "t2",
+      "name": "second",
+      "fn": {
+       "kind": "result",
+       "passed": false,
+       "duration_ms": 50.0,
+       "cost_usd": 0.0,
+       "detail": "boom"
+      }
+     },
+     {
+      "id": "t3",
+      "name": "third",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "sorted_keys_roundtrip": true
+   },
+   "notes": "canonical JSON has sorted keys"
+  },
+  {
+   "id": "dev-bench-08",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "no_banned",
+    "name": "demo",
+    "seed": 3,
+    "tasks": [
+     {
+      "id": "t1",
+      "name": "first",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 120.0,
+       "cost_usd": 0.001,
+       "detail": "ok"
+      }
+     },
+     {
+      "id": "t2",
+      "name": "second",
+      "fn": {
+       "kind": "result",
+       "passed": false,
+       "duration_ms": 50.0,
+       "cost_usd": 0.0,
+       "detail": "boom"
+      }
+     },
+     {
+      "id": "t3",
+      "name": "third",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "absent": [
+     "2026",
+     "/home/",
+     "time",
+     "timestamp"
+    ]
+   },
+   "notes": "report carries no timestamps or paths"
+  },
+  {
+   "id": "dev-bench-09",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "seed_field",
+    "name": "demo",
+    "seed": 0,
+    "tasks": [
+     {
+      "id": "t1",
+      "name": "first",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 120.0,
+       "cost_usd": 0.001,
+       "detail": "ok"
+      }
+     },
+     {
+      "id": "t2",
+      "name": "second",
+      "fn": {
+       "kind": "result",
+       "passed": false,
+       "duration_ms": 50.0,
+       "cost_usd": 0.0,
+       "detail": "boom"
+      }
+     },
+     {
+      "id": "t3",
+      "name": "third",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "seed": 0,
+    "identical": true
+   },
+   "notes": "report carries its seed, deterministic per seed"
+  },
+  {
+   "id": "dev-bench-10",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "seeds_totals",
+    "name": "demo",
+    "seeds": [
+     0,
+     1
+    ],
+    "tasks": [
+     {
+      "id": "t1",
+      "name": "first",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 120.0,
+       "cost_usd": 0.001,
+       "detail": "ok"
+      }
+     },
+     {
+      "id": "t2",
+      "name": "second",
+      "fn": {
+       "kind": "result",
+       "passed": false,
+       "duration_ms": 50.0,
+       "cost_usd": 0.0,
+       "detail": "boom"
+      }
+     },
+     {
+      "id": "t3",
+      "name": "third",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "totals_equal": true
+   },
+   "notes": "different seeds keep the same totals"
+  },
+  {
+   "id": "dev-bench-11",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "taskresult_dict",
+    "result": {
+     "passed": true,
+     "duration_ms": 5.0,
+     "cost_usd": 0.001234567,
+     "detail": "x"
+    }
+   },
+   "expected": {
+    "passed": true,
+    "duration_ms": 5.0,
+    "cost_usd": 0.001235,
+    "detail": "x"
+   },
+   "notes": "task result rounds its cost"
+  },
+  {
+   "id": "dev-bench-12",
+   "split": "dev",
+   "kind": "bench",
+   "input": {
+    "op": "order_repro",
+    "name": "demo",
+    "seed": 7,
+    "tasks": [
+     {
+      "id": "t1",
+      "name": "first",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 120.0,
+       "cost_usd": 0.001,
+       "detail": "ok"
+      }
+     },
+     {
+      "id": "t2",
+      "name": "second",
+      "fn": {
+       "kind": "result",
+       "passed": false,
+       "duration_ms": 50.0,
+       "cost_usd": 0.0,
+       "detail": "boom"
+      }
+     },
+     {
+      "id": "t3",
+      "name": "third",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "orders_equal": true
+   },
+   "notes": "seeded task order reproduces"
+  },
+  {
+   "id": "hold-bench-01",
+   "split": "holdout",
+   "kind": "bench",
+   "input": {
+    "op": "run",
+    "name": "mismatch",
+    "seed": 0,
+    "tasks": [
+     {
+      "id": "m1",
+      "name": "fails",
+      "fn": {
+       "kind": "bool",
+       "value": false
+      }
+     }
+    ]
+   },
+   "expected": {
+    "tasks_run": 1,
+    "tasks_passed": 0,
+    "tasks_failed": 1
+   },
+   "notes": "a task that fails against its expectation fails the benchmark"
+  },
+  {
+   "id": "hold-bench-02",
+   "split": "holdout",
+   "kind": "bench",
+   "input": {
+    "op": "text",
+    "name": "clean",
+    "seed": 4,
+    "tasks": [
+     {
+      "id": "a",
+      "name": "one",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     },
+     {
+      "id": "b",
+      "name": "two",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "contains": [
+     "Pass rate: 100%",
+     "Tasks: 2 run, 2 passed, 0 failed"
+    ]
+   },
+   "notes": "all-pass text render"
+  },
+  {
+   "id": "hold-bench-03",
+   "split": "holdout",
+   "kind": "bench",
+   "input": {
+    "op": "text",
+    "name": "empty",
+    "seed": 0,
+    "tasks": []
+   },
+   "expected": {
+    "contains": [
+     "Tasks: 0 run"
+    ]
+   },
+   "notes": "empty text render"
+  },
+  {
+   "id": "hold-bench-04",
+   "split": "holdout",
+   "kind": "bench",
+   "input": {
+    "op": "run",
+    "name": "rounding",
+    "seed": 0,
+    "tasks": [
+     {
+      "id": "a",
+      "name": "tiny",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 1.0,
+       "cost_usd": 4e-07,
+       "detail": ""
+      }
+     },
+     {
+      "id": "b",
+      "name": "tiny2",
+      "fn": {
+       "kind": "result",
+       "passed": true,
+       "duration_ms": 2.0,
+       "cost_usd": 4e-07,
+       "detail": ""
+      }
+     }
+    ]
+   },
+   "expected": {
+    "tasks_run": 2,
+    "tasks_passed": 2,
+    "total_duration_ms": 3.0,
+    "total_cost_usd": 0.0
+   },
+   "notes": "sub-micro per-task costs round to zero before summing"
+  },
+  {
+   "id": "hold-bench-05",
+   "split": "holdout",
+   "kind": "bench",
+   "input": {
+    "op": "run",
+    "name": "expected-false-fails",
+    "seed": 0,
+    "tasks": [
+     {
+      "id": "n1",
+      "name": "expected failure that passes",
+      "fn": {
+       "kind": "bool",
+       "value": true
+      },
+      "expected": false
+     }
+    ]
+   },
+   "expected": {
+    "tasks_run": 1,
+    "tasks_passed": 0
+   },
+   "notes": "expected failure that passes fails the benchmark"
+  },
+  {
+   "id": "dev-diag-01",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "research-code-review-qa",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "research",
+       "label": "Research",
+       "role": "Researcher"
+      },
+      {
+       "id": "code",
+       "label": "Write code",
+       "role": "Coder"
+      },
+      {
+       "id": "review",
+       "label": "Review",
+       "role": "Reviewer"
+      },
+      {
+       "id": "qa",
+       "label": "QA",
+       "role": "QA"
+      }
+     ],
+     "edges": [
+      {
+       "source": "research",
+       "target": "code"
+      },
+      {
+       "source": "code",
+       "target": "review",
+       "label": "for review"
+      },
+      {
+       "source": "review",
+       "target": "qa",
+       "label": "approved"
+      },
+      {
+       "source": "review",
+       "target": "code",
+       "label": "changes requested"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "contains": [
+     "flowchart TD",
+     "research[\"Research (Researcher)\"]",
+     "research --> code",
+     "code -->|for review| review",
+     "review -->|changes requested| code"
+    ]
+   },
+   "notes": "flowchart nodes, edges and labels"
+  },
+  {
+   "id": "dev-diag-02",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "gate",
+     "kind": "state",
+     "nodes": [
+      {
+       "id": "paused",
+       "label": "Paused"
+      },
+      {
+       "id": "approved",
+       "label": "Approved"
+      }
+     ],
+     "edges": [
+      {
+       "source": "*",
+       "target": "paused",
+       "label": "gate reached"
+      },
+      {
+       "source": "paused",
+       "target": "approved",
+       "label": "approve"
+      },
+      {
+       "source": "approved",
+       "target": "*"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "contains": [
+     "stateDiagram-v2",
+     "[*] --> paused : gate reached",
+     "paused --> approved : approve",
+     "approved --> [*]"
+    ]
+   },
+   "notes": "state diagram with start and end markers"
+  },
+  {
+   "id": "dev-diag-03",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "ascii",
+    "topology": {
+     "name": "research-code-review-qa",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "research",
+       "label": "Research",
+       "role": "Researcher"
+      },
+      {
+       "id": "code",
+       "label": "Write code",
+       "role": "Coder"
+      },
+      {
+       "id": "review",
+       "label": "Review",
+       "role": "Reviewer"
+      },
+      {
+       "id": "qa",
+       "label": "QA",
+       "role": "QA"
+      }
+     ],
+     "edges": [
+      {
+       "source": "research",
+       "target": "code"
+      },
+      {
+       "source": "code",
+       "target": "review",
+       "label": "for review"
+      },
+      {
+       "source": "review",
+       "target": "qa",
+       "label": "approved"
+      },
+      {
+       "source": "review",
+       "target": "code",
+       "label": "changes requested"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "contains": [
+     "research: Research (Researcher)",
+     "review --changes requested--> code"
+    ]
+   },
+   "notes": "ASCII listing names nodes and edges"
+  },
+  {
+   "id": "dev-diag-04",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "bad",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "a",
+       "label": "A"
+      }
+     ],
+     "edges": [
+      {
+       "source": "a",
+       "target": "ghost"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "error": "DiagramError"
+   },
+   "notes": "unknown edge target rejected"
+  },
+  {
+   "id": "dev-diag-05",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "ascii",
+    "topology": {
+     "name": "bad",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "a",
+       "label": "A"
+      }
+     ],
+     "edges": [
+      {
+       "source": "ghost",
+       "target": "a"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "error": "DiagramError"
+   },
+   "notes": "unknown edge source rejected"
+  },
+  {
+   "id": "dev-diag-06",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "bad",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "a",
+       "label": "A"
+      },
+      {
+       "id": "a",
+       "label": "A2"
+      }
+     ],
+     "edges": []
+    }
+   },
+   "expected": {
+    "error": "DiagramError"
+   },
+   "notes": "duplicate node ids rejected"
+  },
+  {
+   "id": "dev-diag-07",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "bad",
+     "kind": "sequence",
+     "nodes": [
+      {
+       "id": "a",
+       "label": "A"
+      }
+     ],
+     "edges": []
+    }
+   },
+   "expected": {
+    "error": "DiagramError"
+   },
+   "notes": "bad kind rejected"
+  },
+  {
+   "id": "dev-diag-08",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "x",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "my node",
+       "label": "Label"
+      }
+     ],
+     "edges": []
+    }
+   },
+   "expected": {
+    "contains": [
+     "my_node[\"Label\"]"
+    ]
+   },
+   "notes": "ids with spaces are sanitised"
+  },
+  {
+   "id": "dev-diag-09",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "x",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "solo",
+       "label": "",
+       "role": "Worker"
+      },
+      {
+       "id": "plain",
+       "label": "",
+       "role": ""
+      }
+     ],
+     "edges": []
+    }
+   },
+   "expected": {
+    "contains": [
+     "solo[\"solo (Worker)\"]",
+     "plain[\"plain\"]"
+    ]
+   },
+   "notes": "label falls back to the id, role shown when present"
+  },
+  {
+   "id": "dev-diag-10",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "validate",
+    "topology": {
+     "name": "bad",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "a",
+       "label": "A"
+      },
+      {
+       "id": "a",
+       "label": "A2"
+      }
+     ],
+     "edges": []
+    }
+   },
+   "expected": {
+    "problems": [
+     "duplicate node ids"
+    ]
+   },
+   "notes": "validate lists the problem"
+  },
+  {
+   "id": "dev-diag-11",
+   "split": "dev",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "x",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "a",
+       "label": "A"
+      },
+      {
+       "id": "b",
+       "label": "B"
+      }
+     ],
+     "edges": [
+      {
+       "source": "a",
+       "target": "b",
+       "label": "go"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "contains": [
+     "a -->|go| b"
+    ]
+   },
+   "notes": "labelled flowchart edge"
+  },
+  {
+   "id": "hold-diag-01",
+   "split": "holdout",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "x",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "9lives",
+       "label": "Nine Lives"
+      }
+     ],
+     "edges": []
+    }
+   },
+   "expected": {
+    "contains": [
+     "n_9lives[\"Nine Lives\"]"
+    ]
+   },
+   "notes": "leading-digit id gets a prefix"
+  },
+  {
+   "id": "hold-diag-02",
+   "split": "holdout",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "start",
+     "kind": "state",
+     "nodes": [
+      {
+       "id": "*",
+       "label": "Start"
+      },
+      {
+       "id": "a",
+       "label": "A"
+      }
+     ],
+     "edges": [
+      {
+       "source": "*",
+       "target": "a",
+       "label": "begin"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "contains": [
+     "[*] --> a : begin"
+    ],
+    "absent": [
+     "* :"
+    ]
+   },
+   "notes": "a star node is the start marker, not a state"
+  },
+  {
+   "id": "hold-diag-03",
+   "split": "holdout",
+   "kind": "diagram",
+   "input": {
+    "op": "ascii",
+    "topology": {
+     "name": "gate",
+     "kind": "state",
+     "nodes": [
+      {
+       "id": "paused",
+       "label": "Paused"
+      },
+      {
+       "id": "approved",
+       "label": "Approved"
+      }
+     ],
+     "edges": [
+      {
+       "source": "*",
+       "target": "paused",
+       "label": "gate reached"
+      },
+      {
+       "source": "paused",
+       "target": "approved",
+       "label": "approve"
+      },
+      {
+       "source": "approved",
+       "target": "*"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "contains": [
+     "gate (state)",
+     "Nodes:",
+     "Edges:",
+     "* --gate reached--> paused"
+    ]
+   },
+   "notes": "ASCII of a state topology carries its kind"
+  },
+  {
+   "id": "hold-diag-04",
+   "split": "holdout",
+   "kind": "diagram",
+   "input": {
+    "op": "mermaid",
+    "topology": {
+     "name": "x",
+     "kind": "flowchart",
+     "nodes": [
+      {
+       "id": "my-node",
+       "label": "Hyphen"
+      }
+     ],
+     "edges": []
+    }
+   },
+   "expected": {
+    "contains": [
+     "my_node[\"Hyphen\"]"
+    ]
+   },
+   "notes": "hyphenated id is sanitised"
+  },
+  {
+   "id": "hold-diag-05",
+   "split": "holdout",
+   "kind": "diagram",
+   "input": {
+    "op": "validate",
+    "topology": {
+     "name": "bad",
+     "kind": "sequence",
+     "nodes": [
+      {
+       "id": "a",
+       "label": "A"
+      }
+     ],
+     "edges": [
+      {
+       "source": "a",
+       "target": "ghost"
+      }
+     ]
+    }
+   },
+   "expected": {
+    "problems": [
+     "kind 'sequence' must be 'flowchart' or 'state'",
+     "edge target 'ghost' is not a declared node"
+    ]
+   },
+   "notes": "validate reports every problem at once"
+  },
+  {
+   "id": "dev-regen-01",
+   "split": "dev",
+   "kind": "regen",
+   "input": {
+    "op": "regen_bytes"
+   },
+   "expected": {
+    "mismatched_files": []
+   },
+   "notes": "re-rendering the teardowns reproduces the committed files byte for byte"
+  },
+  {
+   "id": "dev-regen-02",
+   "split": "dev",
+   "kind": "regen",
+   "input": {
+    "op": "timings_match_readme"
+   },
+   "expected": {
+    "mismatches": [],
+    "total_tests": 624
+   },
+   "notes": "README table matches the measured timings, 624 tests in total"
+  },
+  {
+   "id": "dev-regen-03",
+   "split": "dev",
+   "kind": "regen",
+   "input": {
+    "op": "teardown_sections"
+   },
+   "expected": {
+    "files_missing": []
+   },
+   "notes": "every teardown has all five sections"
+  },
+  {
+   "id": "dev-regen-04",
+   "split": "dev",
+   "kind": "regen",
+   "input": {
+    "op": "demo"
+   },
+   "expected": {
+    "exit_code": 0,
+    "evidence_contains": [
+     "PASS: all four toolkit pieces demonstrated with observed evidence."
+    ]
+   },
+   "notes": "the demo runs and passes"
+  },
+  {
+   "id": "dev-regen-05",
+   "split": "dev",
+   "kind": "regen",
+   "input": {
+    "op": "cost_anchor",
+    "file": "01-durable-agent-state-machine.md"
+   },
+   "expected": {
+    "contains": [
+     "- Tests: 21 ran, all passed",
+     "- Wall time: 3.75s",
+     "- Suite cost: $0.000521"
+    ]
+   },
+   "notes": "first teardown carries its measured cost anchor"
+  },
+  {
+   "id": "hold-regen-01",
+   "split": "holdout",
+   "kind": "regen",
+   "input": {
+    "op": "demo_repro"
+   },
+   "expected": {
+    "exit_code": 0,
+    "hashes_equal": true,
+    "evidence_contains": [
+     "REPRODUCIBLE: identical reports from identical inputs"
+    ]
+   },
+   "notes": "the demo benchmark reproduces byte-identically"
+  },
+  {
+   "id": "hold-regen-02",
+   "split": "holdout",
+   "kind": "regen",
+   "input": {
+    "op": "cost_anchor",
+    "file": "11-api-to-browser-fallback-router.md"
+   },
+   "expected": {
+    "contains": [
+     "- Tests: 60 ran, all passed",
+     "- Wall time: 11.67s",
+     "- Suite cost: $0.001621"
+    ]
+   },
+   "notes": "last teardown carries its measured cost anchor"
+  },
+  {
+   "id": "hold-regen-03",
+   "split": "holdout",
+   "kind": "regen",
+   "input": {
+    "op": "mermaid_all"
+   },
+   "expected": {
+    "files_missing": []
+   },
+   "notes": "every teardown carries a generated Mermaid diagram"
+  }
+ ]
+}

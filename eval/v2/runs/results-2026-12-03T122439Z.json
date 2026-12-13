@@ -1,0 +1,222 @@
+{
+  "split": "holdout",
+  "passed": 28,
+  "total": 30,
+  "verdict": "NO-GO",
+  "cases": [
+    {
+      "id": "hold-adr-01",
+      "kind": "adr",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-adr-02",
+      "kind": "adr",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-adr-03",
+      "kind": "adr",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-adr-04",
+      "kind": "adr",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-adr-05",
+      "kind": "adr",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-adr-06",
+      "kind": "adr",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-adr-07",
+      "kind": "adr",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-adr-08",
+      "kind": "adr",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-adr-09",
+      "kind": "adr",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-cost-01",
+      "kind": "cost",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-cost-02",
+      "kind": "cost",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-cost-03",
+      "kind": "cost",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-cost-04",
+      "kind": "cost",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-cost-05",
+      "kind": "cost",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-cost-06",
+      "kind": "cost",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-cost-07",
+      "kind": "cost",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-cost-08",
+      "kind": "cost",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-bench-01",
+      "kind": "bench",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-bench-02",
+      "kind": "bench",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-bench-03",
+      "kind": "bench",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-bench-04",
+      "kind": "bench",
+      "split": "holdout",
+      "ok": false,
+      "problems": [
+        "total_cost_usd 0.0 != 1e-06"
+      ]
+    },
+    {
+      "id": "hold-bench-05",
+      "kind": "bench",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-diag-01",
+      "kind": "diagram",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-diag-02",
+      "kind": "diagram",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-diag-03",
+      "kind": "diagram",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-diag-04",
+      "kind": "diagram",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-diag-05",
+      "kind": "diagram",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-regen-01",
+      "kind": "regen",
+      "split": "holdout",
+      "ok": false,
+      "problems": [
+        "evidence does not contain 'REPRODUCIBLE: identical reports from identical inputs'"
+      ]
+    },
+    {
+      "id": "hold-regen-02",
+      "kind": "regen",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "hold-regen-03",
+      "kind": "regen",
+      "split": "holdout",
+      "ok": true,
+      "problems": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+flowchart TD
+    site["Website with tracking script"]
+    ingest["Elixir + Phoenix ingest"]
+    sessions["In-memory session cache (GenServer)"]
+    pg["PostgreSQL (sites, users, billing)"]
+    ch["ClickHouse (pageview events)"]
+    dash["Dashboard (React)"]
+    site --> ingest
+    ingest --> sessions
+    ingest --> ch
+    ingest --> pg
+    dash --> ch
+    dash --> pg

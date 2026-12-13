@@ -1,0 +1,88 @@
+== Public Architecture Teardown demo: teardown toolkit, live proof ==
+project root: spark/agentic-projects/project-12-public-architecture-teardown
+measured project: spark/agentic-projects/project-01-durable-agent-state-machine
+
+--- 1. ADR: generate, validate, break ---
+ADR-001 validation problems: []
+ADR-001 VALID (0 problems)
+
+deliberately broken ADR problems (8):
+ - id '1' must match ADR-NNN (e.g. ADR-001)
+ - title is required
+ - status 'done' is not one of ['accepted', 'deprecated', 'proposed', 'rejected', 'superseded']
+ - context is required
+ - decision is required
+ - consequences is required
+ - alternatives must be non-empty strings
+ - link 'no-such-project/README.md' does not resolve
+broken ADR correctly REJECTED
+
+--- 2. Cost: measured run of Durable Agent State Machine test modules ---
+  tests.test_dag: OK, 7 tests, 0.10s wall
+  tests.test_checkpoint: OK, 7 tests, 0.29s wall
+  tests.test_retry: OK, 3 tests, 0.35s wall
+price table: $0.50/GPU-hour (stated assumption)
+total local cost: $0.000102 for 17 tests
+cost per test: $0.000006
+cost per successful test: $0.000006
+breakdown by step:
+  tests.test_dag: $0.000014 (0.10s)
+  tests.test_checkpoint: $0.000040 (0.29s)
+  tests.test_retry: $0.000048 (0.35s)
+local vs cloud (estimate): local $0.000102, cloud $0.000000 - cloud is $0.00: these tests make no model calls, so there are no tokens to price.
+
+--- 3. Benchmark: reproducibility ---
+run 1 canonical sha256[:16]: 8a90fe32dc8db8fb
+run 2 canonical sha256[:16]: 8a90fe32dc8db8fb
+REPRODUCIBLE: identical reports from identical inputs
+Benchmark: teardown-toolkit-smoke (seed 12)
+Tasks: 3 run, 3 passed, 0 failed
+Pass rate: 100%
+Total duration: 3.0 ms; total cost: $0.000000
+  [PASS] adr-valid valid ADR validates (1.0 ms, $0.000000) - 0 problems
+  [PASS] cost-arithmetic 3600s at $0.50 = $0.50 (1.0 ms, $0.000000) - exact
+  [PASS] adr-broken broken ADR is rejected (1.0 ms, $0.000000) - >=6 problems
+
+--- 3b. Benchmark: real measured run (Durable Agent State Machine modules) ---
+Benchmark: p1-test-modules-measured (seed 12)
+Tasks: 3 run, 3 passed, 0 failed
+Pass rate: 100%
+Total duration: 734.9 ms; total cost: $0.000000
+  [PASS] tests.test_dag Durable Agent State Machine tests.test_dag (273.9 ms, $0.000000) - 7 tests
+  [PASS] tests.test_retry Durable Agent State Machine tests.test_retry (169.4 ms, $0.000000) - 3 tests
+  [PASS] tests.test_checkpoint Durable Agent State Machine tests.test_checkpoint (291.6 ms, $0.000000) - 7 tests
+Note: verdicts reproduce; durations vary run to run (real wall time).
+
+--- 4. Diagram: Typed Multi-Agent Swarm topology, generated ---
+Mermaid source (generated from the declared topology):
+```mermaid
+flowchart TD
+    research["Research (Researcher)"]
+    code["Write code (Coder)"]
+    review["Review (Reviewer)"]
+    qa["QA (QA)"]
+    done["Approved (Supervisor)"]
+    research --> code
+    code -->|for review| review
+    review -->|approved| qa
+    review -->|changes requested| code
+    qa -->|passed| done
+    qa -->|failed| code
+```
+ASCII rendering:
+p5-swarm (flowchart)
+Nodes:
+  - research: Research (Researcher)
+  - code: Write code (Coder)
+  - review: Review (Reviewer)
+  - qa: QA (QA)
+  - done: Approved (Supervisor)
+Edges:
+  - research --> code
+  - code --for review--> review
+  - review --approved--> qa
+  - review --changes requested--> code
+  - qa --passed--> done
+  - qa --failed--> code
+
+PASS: all four toolkit pieces demonstrated with observed evidence.

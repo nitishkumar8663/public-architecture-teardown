@@ -1,0 +1,90 @@
+{
+  "project-01-durable-agent-state-machine": {
+    "tests_expected": 21,
+    "tests_ran": 21,
+    "passed": true,
+    "wall_seconds": 3.75,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-02-raw-mcp-tool-server": {
+    "tests_expected": 78,
+    "tests_ran": 78,
+    "passed": true,
+    "wall_seconds": 1.63,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-03-computer-use-gui-agent": {
+    "tests_expected": 57,
+    "tests_ran": 57,
+    "passed": true,
+    "wall_seconds": 8.53,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-04-three-tier-memory-engine": {
+    "tests_expected": 49,
+    "tests_ran": 49,
+    "passed": true,
+    "wall_seconds": 0.87,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-05-typed-multi-agent-swarm": {
+    "tests_expected": 72,
+    "tests_ran": 72,
+    "passed": true,
+    "wall_seconds": 0.07,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-06-sandboxed-code-executor": {
+    "tests_expected": 44,
+    "tests_ran": 44,
+    "passed": true,
+    "wall_seconds": 4.89,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-07-inter-agent-sanitization-proxy": {
+    "tests_expected": 83,
+    "tests_ran": 83,
+    "passed": true,
+    "wall_seconds": 0.09,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-08-async-hitl-gate": {
+    "tests_expected": 41,
+    "tests_ran": 41,
+    "passed": true,
+    "wall_seconds": 0.22,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-09-self-healing-react-loop": {
+    "tests_expected": 46,
+    "tests_ran": 46,
+    "passed": true,
+    "wall_seconds": 4.61,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-10-trajectory-eval-ci-gate": {
+    "tests_expected": 73,
+    "tests_ran": 73,
+    "passed": true,
+    "wall_seconds": 0.4,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  },
+  "project-11-api-to-browser-fallback-router": {
+    "tests_expected": 60,
+    "tests_ran": 60,
+    "passed": true,
+    "wall_seconds": 11.67,
+    "command": "python3 -m unittest discover -s tests",
+    "note": ""
+  }
+}

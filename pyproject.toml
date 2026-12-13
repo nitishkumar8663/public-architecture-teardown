@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "teardown"
+version = "0.1.0"
+description = "Public Architecture Teardown toolkit: ADRs, cost-per-task analysis, reproducible benchmarks, generated diagrams"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+include = ["teardown*"]

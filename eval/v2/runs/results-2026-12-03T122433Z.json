@@ -1,0 +1,498 @@
+{
+  "split": "dev",
+  "passed": 70,
+  "total": 70,
+  "verdict": "GO",
+  "cases": [
+    {
+      "id": "dev-adr-01",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-02",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-03",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-04",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-05",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-06",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-07",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-08",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-09",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-10",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-11",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-12",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-13",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-14",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-15",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-16",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-17",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-18",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-19",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-20",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-21",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-adr-22",
+      "kind": "adr",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-01",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-02",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-03",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-04",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-05",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-06",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-07",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-08",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-09",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-10",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-11",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-12",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-13",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-14",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-15",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-16",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-17",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-18",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-19",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-cost-20",
+      "kind": "cost",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-01",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-02",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-03",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-04",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-05",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-06",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-07",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-08",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-09",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-10",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-11",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-bench-12",
+      "kind": "bench",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-01",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-02",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-03",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-04",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-05",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-06",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-07",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-08",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-09",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-10",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-diag-11",
+      "kind": "diagram",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-regen-01",
+      "kind": "regen",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-regen-02",
+      "kind": "regen",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-regen-03",
+      "kind": "regen",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-regen-04",
+      "kind": "regen",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "dev-regen-05",
+      "kind": "regen",
+      "split": "dev",
+      "ok": true,
+      "problems": []
+    }
+  ]
+}
