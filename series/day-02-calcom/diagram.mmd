@@ -1,0 +1,18 @@
+flowchart TD
+    booker["Booker on a booking page or embed"]
+    routing["Routing: narrow the host pool first"]
+    slots["Slot computation at request time (linear interval sweep)"]
+    cache["Short-lived caches (busy times, slots)"]
+    calendars["External calendars: Google, Outlook, Apple, CalDAV"]
+    pg["PostgreSQL via Prisma (hosts, schedules, bookings, limits)"]
+    greedy["Greedy host choice: fairness, then priority, then least recently booked"]
+    booking["Booking write, calendar event, workflows"]
+    booker --> routing
+    routing --> slots
+    slots --> cache
+    cache --> calendars
+    slots --> pg
+    slots --> greedy
+    greedy --> booking
+    booking --> pg
+    booking --> calendars

@@ -17,6 +17,8 @@ It is two things:
 
 Day 1 is live: Plausible Analytics. The series tears down one system a day, from low usage to high usage.
 
+Day 2 is live: Cal.com.
+
 ## The toolkit
 
 ### ADRs - `teardown/adr.py`
