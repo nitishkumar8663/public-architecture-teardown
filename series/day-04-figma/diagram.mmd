@@ -1,0 +1,14 @@
+flowchart TD
+    browser["Browser client (C++ / WebAssembly, WebGL)"]
+    mp["Multiplayer server (Rust, one process per file, WebSocket)"]
+    journal["Journal (DynamoDB write-ahead log, sequence numbers)"]
+    s3["Checkpoints (S3, every 30-60s)"]
+    pg["Postgres (comments, users, teams, projects; sharded via DBProxy)"]
+    livegraph["LiveGraph (schema-based realtime DB, GraphQL-inspired, 2019 plan)"]
+    browser --> mp
+    mp --> journal
+    mp --> s3
+    mp --> pg
+    browser --> pg
+    pg --> livegraph
+    livegraph --> browser
